@@ -37,3 +37,12 @@ The C++ helper forms I − YJ with denominator 2⁹⁴. The Python checks bound 
 ## Reproduction record
 
 See verification.txt for the reference run. The algorithms and verification code were developed with AI assistance in the ClearSpring workspace. The package verifies the resulting bounds. It does not reproduce the original search or establish priority.
+
+## Licensing
+
+Copyright © 2026 ClearSpring.
+
+- [MIT](LICENSE-MIT.txt) covers the Python, C++, shell and Lean source files, including the proofs.
+- [CC BY 4.0](LICENSE-CC-BY-4.0.txt) covers the JSON research data, verification log, documentation and manuscript (LaTeX and PDF).
+
+For attribution, cite ClearSpring, AXIOM Lie Rank, the version used and the [source repository](https://github.com/clearspring3/axiom-lie-rank). For reused CC BY material, link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and indicate changes.

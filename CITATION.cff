@@ -18,3 +18,7 @@ keywords:
   - Lie algebras
   - Lean 4
   - computer-assisted proofs
+
+license:
+  - MIT
+  - CC-BY-4.0
