@@ -1,0 +1,7 @@
+g2 104 terms verified against matrix brackets and Lean data: 2744 coordinates
+so6 91 terms verified against matrix brackets and Lean data: 3375 coordinates
+Y norm, alpha 2467.3206372857094 1.6032273739649056e-10
+defect, contraction, radius, margin 0.00023514936656368566 0.0023207426899673053 1e-09 8.373565199135422e-10
+G2 real upper bound 72 verified
+'g2_all_2744_coords_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'so6_all_3375_coords_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

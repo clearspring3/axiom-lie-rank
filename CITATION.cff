@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this software using the version-specific Zenodo DOI when available."
+type: software
+title: "AXIOM Lie Rank — Integral Lie Bracket Algorithms and a Real Existence Certificate"
+authors:
+  - name: ClearSpring
+version: "1.0.0"
+repository-code: "https://github.com/clearspring3/axiom-lie-rank"
+abstract: >-
+  Reproducible verification of integer bilinear algorithms using 104 products
+  for compact g₂ and 91 for compact so(6) in specified bases. A separate
+  contraction argument certifies a real upper bound of 72 for compact g₂.
+  Includes Lean proofs of the integer tensor identities, Python reconstruction
+  of the matrix brackets, and a C++ helper for exact derivative bounds.
+keywords:
+  - bilinear complexity
+  - tensor rank
+  - Lie algebras
+  - Lean 4
+  - computer-assisted proofs
