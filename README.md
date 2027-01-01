@@ -2,7 +2,9 @@
 
 [Read the research note (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
-This reproducibility package gives three upper bounds. No minimality or priority claim is made.
+The two integer constructions reduce the product counts from 151 to 104 for compact g₂ and from 96 to 91 for compact so(6) relative to [ClearSpring’s AXIOM-OMEGA proofs v1.3.0](https://doi.org/10.5281/zenodo.25774081). The earlier so(6) factors used denominators up to 8. Both constructions here use integer coefficients.
+
+**Prior result verified again.** The 72-product real bound for g₂ appeared in that earlier archive. Its file `algebras/krawczyk/g2_lie_rank72_EXACT_KRAWCZYK.json` contains the same three dyadic factor arrays used here. This package independently verifies the bound using a new contraction calculation. We make no claim of minimality or worldwide priority.
 
 | Bracket | Coefficients | Products |
 |---|---|---:|

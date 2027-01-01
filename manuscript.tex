@@ -8,14 +8,15 @@
 \newcommand{\R}{\mathbb R}
 \title{Integral algorithms for two compact Lie brackets\\and a real 72-product bound for $\g$}
 \author{ClearSpring}
-\date{Research note \quad $\cdot$ \quad Draft for review}
+\date{Research note \quad $\cdot$ \quad Revised attribution}
 \begin{document}
 \maketitle
 \begin{abstract}
 We give explicit integral bilinear algorithms for the compact Lie brackets
 of $\g$ and $\so$ in specified bases. They use 104 and 91 products,
-respectively. Separately, a rational contraction test certifies a real
-decomposition of the $\g$ bracket with at most 72 terms. We supply
+respectively, improving on our earlier 151 and 96 products~\cite{prior}.
+We independently reverify our previously published real 72-product
+bound for $\g$ using a rational contraction test. We supply
 integer factors, a dyadic starting point for the real certificate, and
 independent checks against matrix commutators.
 \end{abstract}
@@ -180,13 +181,22 @@ search that produced the candidate factors.
 
 \paragraph{Provenance and limitations.}
 The integer factors originate in the ClearSpring cs-toolkit artifacts.
-The real seed originates in AXIOM-OMEGA. AI assistants contributed to
+Our earlier archive~\cite{prior} includes a 151-term integral $\g$
+algorithm and a 96-term $\so$ algorithm with denominators up to eight.
+The present 91-term algorithm also eliminates those denominators.
+For the real 72-term result we reuse all three dyadic factor arrays
+from that archive unchanged. The independent contraction check adds
+verification evidence for the same bound.
+AI assistants contributed to
 the computational search, verification code and drafting of this note.
 No inference about the minimal number of products follows from the
 success or failure of a search. The compact real forms, chosen integral
 models and coefficient domains are part of each statement.
 
 \begin{thebibliography}{9}
+\bibitem{prior} ClearSpring, \emph{AXIOM-OMEGA}, proofs repository
+release v1.3.0, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25774081}.
 \bibitem{bari} K. K. Bari, \emph{On the structure tensor of
 $\mathfrak{sl}_n$}, 2021. \url{https://arxiv.org/abs/2105.08171}.
 \bibitem{baez} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
