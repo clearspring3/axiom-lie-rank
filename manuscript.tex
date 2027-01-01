@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newcommand{\g}{\mathfrak{g}_2}
+\newcommand{\so}{\mathfrak{so}(6)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{Integral algorithms for two compact Lie brackets\\and a real 72-product bound for $\g$}
+\author{ClearSpring}
+\date{Research note \quad $\cdot$ \quad Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit integral bilinear algorithms for the compact Lie brackets
+of $\g$ and $\so$ in specified bases. They use 104 and 91 products,
+respectively. Separately, a rational contraction test certifies a real
+decomposition of the $\g$ bracket with at most 72 terms. We supply
+integer factors, a dyadic starting point for the real certificate, and
+independent checks against matrix commutators.
+\end{abstract}
+
+\section{Results and cost model}
+Let $T_{ijk}$ be the coefficient of basis element $k$ in $[e_i,e_j]$.
+A length-$r$ algorithm consists of triples of vectors with
+\[
+ T_{ijk}=\sum_{a=1}^r u_{ai}v_{aj}w_{ak},
+ \qquad [x,y]=\sum_{a=1}^r (u_a^\top x)(v_a^\top y)w_a .
+\]
+We count products between linear forms in distinct inputs. Additions and
+constant scalings are outside this count. The results give upper bounds
+and do not imply optimality or a speedup on a particular processor.
+
+\begin{center}
+\begin{tabular}{lrrrl}
+Bracket & Dimension & Products & Coordinates & Coefficients\\ \hline
+$\g$ & 14 & 104 & 2,744 & Integer\\
+$\so$ & 15 & 91 & 3,375 & Integer\\
+$\g$ & 14 & 72 & 2,744 & Real\\
+\end{tabular}
+\end{center}
+
+The two integral identities survive extension of scalars from $\Z$
+to any commutative ring for these models. The 72-term result is
+an existence theorem over $\R$. The supplied approximate factors alone
+do not give an exact algorithm.
+
+\paragraph{Related work.}
+Bari~\cite{bari} studies structure tensors of complex Lie algebras.
+Theorem 3 of the cited preprint gives a border-rank lower bound for
+$\mathfrak{sl}_4(\mathbb C)$, the complexification of compact $\so$.
+An upper bound over the complex numbers would require further work
+to give integral factors in our basis. OpenPhysics-Bench problem
+7~\cite{bench} considers related brackets in dimension eight and
+octonion multiplication. Our exceptional target is the bracket of
+octonion derivations. We make no priority claim.
+
+\newpage
+\section{Reconstructing the integral targets}
+Write $S_{ij}=E_{ij}-E_{ji}$ for $i<j$, ordered lexicographically.
+For $\so$ we use these matrices of size six. For $\g$ we use the
+derivation model of the real octonions~\cite{baez}. Define the imaginary
+cross product $P$ by the oriented triples
+\[
+123,\quad145,\quad176,\quad246,\quad257,\quad347,\quad365 .
+\]
+A triple $ijk$ means $P(e_i,e_j)=e_k$ with cyclic permutations,
+antisymmetry and zero diagonal. In the seven-dimensional skew basis,
+solve the linear equations
+\[
+ DP=P(D\otimes I+I\otimes D).
+\]
+Skewness gives the scalar part of the derivation rule because imaginary
+octonion multiplication has scalar part $-\langle x,y\rangle$.
+The displayed equation gives its imaginary part. Extending $D$ by zero
+on the unit therefore gives an octonion derivation.
+
+Row reduction over the rationals leaves fourteen free columns. Set the
+free coordinates to successive unit vectors in increasing column order.
+This specifies the basis without dependence on a numerical nullspace
+routine. For either target, let $B$ have the flattened basis matrices
+as columns. For every ordered pair $A,D$ form
+\[
+ z=\operatorname{vec}(AD-DA),\qquad
+ c=(B^\top B)^{-1}B^\top z .
+\]
+The verifier checks $Bc=z$ and that every entry of $c$ is integral.
+This supplies the target array independently of the submitted factors.
+
+\paragraph{Finite certificates.}
+The two JSON files with suffix \texttt{pure\_Z.json} list the triples
+in the order $u,v,w$. The following statistics count nonzero entries
+across each factor matrix. The last column bounds the absolute value
+of each individual coefficient.
+\begin{center}
+\begin{tabular}{lrrrr}
+ & $U$ & $V$ & $W$ & Maximum\\ \hline
+$\g$ & 189 & 203 & 181 & 8\\
+$\so$ & 137 & 135 & 134 & 4
+\end{tabular}
+\end{center}
+Direct contraction recovers every coordinate of both targets. Even
+the sum of absolute contributions per coordinate is at most
+$104\cdot8^3=53{,}248$. Thus signed 64-bit integer contraction suffices.
+The Python verifier also compares the factors and target arrays with
+the sparse Lean inputs. Lean checks each output slice by reduction and
+combines the slice equalities. The proof in Lean covers these finite
+identities. The matrix reconstruction and its connection to the Lean
+inputs are checked separately in Python.
+
+\newpage
+\section{Certifying a real decomposition}
+Take the 72 triples in the seed file and divide their integer entries
+by $2^{35}$. Of the $3\cdot72\cdot14=3024$ scalar parameters, choose
+2744 by column-pivoted QR on the residual Jacobian. Freeze the other
+280 at their seed values. Let $x_0$ denote the selected entries and
+$F(x)$ the vector of all tensor residuals, in input-input-output order.
+Let $J=DF$. Form $Y$ by rounding a numerical inverse of $J(x_0)$
+to multiples of $2^{-24}$. These floating-point steps propose candidates.
+All acceptance inequalities are evaluated with integers and rationals.
+
+Use the maximum norm and induced matrix norm. Let $B_0$ be the largest
+absolute seed coefficient, including frozen entries. On the closed ball
+of radius $\rho=10^{-9}$ each Jacobian entry is zero or a product of
+two factors. The change of a product is bounded by
+$2\rho(B_0+\rho)$. Each row involves at most $3\cdot72$ derivatives.
+Consequently $G(x)=x-YF(x)$ has Lipschitz constant at most
+\[
+ k=\|I-YJ(x_0)\|_\infty+
+ 432\|Y\|_\infty\rho(B_0+\rho).
+\]
+Writing $\alpha=\|YF(x_0)\|_\infty$, the reference run gives the
+following rounded values.
+\[
+\begin{aligned}
+\|Y\|_\infty &\approx2467.321,&
+\|I-YJ(x_0)\|_\infty&\approx 0.00023515,\\
+\alpha&\approx1.60323\cdot10^{-10},&
+k&\approx0.002321 .
+\end{aligned}
+\]
+The exact tests give $k<1$ and $\alpha+k\rho<\rho$. Thus $G$ maps
+the ball into itself and has a fixed point there. Since
+$\|I-YJ(x_0)\|_\infty<1$, the square product $YJ(x_0)$ is invertible.
+Hence $Y$ is invertible and the fixed point solves $F=0$.
+
+\paragraph{Arithmetic bounds.}
+The compiled helper accumulates row sums for the defect with denominator
+$2^{94}$. The factor and inverse numerators have magnitudes below
+$2^{37}$ and $2^{30}$ respectively. A Jacobian column has at most 196
+nonzero entries. Each numerator sum is bounded by
+$2744(2^{94}+196\cdot2^{104})<2^{124}$, within signed 128-bit range.
+The residual calculation uses arbitrary-precision integers.
+
+\newpage
+\section{Reproduction and scope}
+Use the dependency versions listed in \texttt{requirements.txt}, Lean
+4.36.0 and a GNU C++20 compiler supporting signed 128-bit integers.
+From the source directory run
+\begin{verbatim}
+sha256sum -c SHA256SUMS
+nice -n 15 sh check.sh
+\end{verbatim}
+The second command writes a local executable and requires a writable
+directory. Python assertions must be enabled. The three checks are
+separable.
+\begin{enumerate}
+\item \texttt{verify.py} reconstructs the two targets, contracts the
+integer decompositions and checks agreement with the Lean data.
+\item \texttt{real.py} proposes an active coordinate set and inverse,
+then uses \texttt{defect.cpp} for the exact defect bound. Different
+numerical libraries may produce different candidates. Each candidate
+must satisfy the same inequalities.
+\item \texttt{LieAlgebraRecords.lean} checks the finite identities
+and prints dependencies for both concluding theorems.
+\end{enumerate}
+The reference output is in \texttt{verification.txt}. The archive
+supports verification of the reported bounds independently of the
+search that produced the candidate factors.
+
+\paragraph{Provenance and limitations.}
+The integer factors originate in the ClearSpring cs-toolkit artifacts.
+The real seed originates in AXIOM-OMEGA. AI assistants contributed to
+the computational search, verification code and drafting of this note.
+No inference about the minimal number of products follows from the
+success or failure of a search. The compact real forms, chosen integral
+models and coefficient domains are part of each statement.
+
+\begin{thebibliography}{9}
+\bibitem{bari} K. K. Bari, \emph{On the structure tensor of
+$\mathfrak{sl}_n$}, 2021. \url{https://arxiv.org/abs/2105.08171}.
+\bibitem{baez} J. C. Baez, \emph{The Octonions}, Bull. Amer. Math.
+Soc. 39 (2002), 145--205. \href{https://math.ucr.edu/home/baez/octonions/node14.html}{The automorphism group of the octonions}.
+\bibitem{bench} OpenPhysics-Bench,
+\href{https://openrsi.foundation/openrsi-physics/tasks/physics-algebra-tensor-rank/}{Problem 7, Multiplying physics algebras with fewer scalar products}.
+\end{thebibliography}
+\end{document}

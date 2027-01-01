@@ -1,5 +1,7 @@
 # Integral Lie bracket algorithms and a real existence certificate
 
+[Read the research note (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex)
+
 This reproducibility package gives three upper bounds. No minimality or priority claim is made.
 
 | Bracket | Coefficients | Products |
