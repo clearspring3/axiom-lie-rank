@@ -1,0 +1,20 @@
+{
+  "title": "AXIOM Lie Rank — Integral Lie Bracket Algorithms and a Real Existence Certificate",
+  "creators": [
+    {
+      "name": "ClearSpring",
+      "affiliation": "ClearSpring Research Lab"
+    }
+  ],
+  "upload_type": "software",
+  "version": "1.0.1",
+  "license": "mit",
+  "keywords": [
+    "bilinear complexity",
+    "tensor rank",
+    "Lie algebras",
+    "Lean 4",
+    "computer-assisted proofs"
+  ],
+  "description": "<p>Reproducible verification of integer bilinear algorithms using 104 products for compact g₂ and 91 for compact so(6) in specified bases. An independent contraction check reverifies the 72-product real bound for compact g₂ published in ClearSpring’s earlier archive (doi:10.5281/zenodo.25774081). Includes Lean proofs of the integer tensor identities, Python reconstruction of the matrix brackets, and a C++ helper for exact derivative bounds.</p><p>Compared with the earlier ClearSpring archive, the integer algorithms reduce the product counts from 151 to 104 and from 96 to 91, respectively. The earlier 96-term algorithm used dyadic coefficients. The 72-term real verification reuses the previously published seed.</p><p>Software and Lean proofs are licensed under MIT. The data, verification log, documentation and manuscript are licensed under CC BY 4.0. See the README and license files for scope.</p>"
+}
