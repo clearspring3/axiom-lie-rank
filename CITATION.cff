@@ -5,6 +5,7 @@ title: "AXIOM Lie Rank — Integral Lie Bracket Algorithms and a Real Existence 
 authors:
   - name: ClearSpring
 version: "1.0.1"
+doi: "10.5281/zenodo.25856577"
 repository-code: "https://github.com/clearspring3/axiom-lie-rank"
 abstract: >-
   Reproducible verification of integer bilinear algorithms using 104 products
